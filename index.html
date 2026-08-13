@@ -1,0 +1,810 @@
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Monthsary, Baby!</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GLOBAL STYLES & LIQUID BACKGROUND --- */
+        :root {
+            --primary-pink: #ff4d6d;
+            --dark-red: #c9184a;
+            --text-color: #590d22;
+        }
+
+        body {
+            /* Liquid / Animated Gradient Background for Glassmorphism to pop */
+            background: linear-gradient(-45deg, #ffb3c6, #ff8fa3, #ffccd5, #fff0f3);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            cursor: default;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1, h2, h3, .romantic-font {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-red);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        /* --- GLASSMORPHISM (LIQUID GLASS) UTILITY --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- CURSOR & CLICK EFFECTS --- */
+        .cursor-heart {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.2rem;
+            color: var(--primary-pink);
+            animation: floatUpCursor 1s ease-out forwards;
+            z-index: 9999;
+        }
+        .click-text {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-red);
+            animation: floatUpClick 1.5s ease-out forwards;
+            z-index: 9999;
+            text-shadow: 1px 1px 3px white;
+        }
+
+        @keyframes floatUpCursor {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-30px) scale(0.5); opacity: 0; }
+        }
+        @keyframes floatUpClick {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            50% { transform: translateY(-40px) scale(1.2); opacity: 0.8; }
+            100% { transform: translateY(-80px) scale(1); opacity: 0; }
+        }
+
+        /* --- HEART OPENING TRANSITION --- */
+        .css-heart {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-pink);
+            transform: translate(-50%, -50%) scale(0) rotate(-45deg);
+            z-index: 10000;
+            transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1), opacity 1s ease-in-out;
+            pointer-events: none;
+            box-shadow: 0 0 50px rgba(255, 77, 109, 0.8);
+        }
+        .css-heart::before, .css-heart::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-pink);
+            border-radius: 50%;
+        }
+        .css-heart::before {
+            top: -50px;
+            left: 0;
+        }
+        .css-heart::after {
+            top: 0;
+            left: 50px;
+        }
+        .css-heart.expand {
+            /* scale massively to cover the whole screen in pink */
+            transform: translate(-50%, -50%) scale(60) rotate(-45deg); 
+        }
+        .css-heart.fade-out {
+            opacity: 0;
+        }
+
+        /* --- SCREEN 1: LOCK SCREEN --- */
+        #lock-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1050;
+            transition: opacity 0.5s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .padlock-container {
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .lock-icon {
+            font-size: 4rem;
+            color: var(--dark-red);
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .passcode-input {
+            font-size: 1.5rem;
+            text-align: center;
+            letter-spacing: 5px;
+            background: rgba(255,255,255,0.5);
+            border: 2px solid rgba(255,255,255,0.6);
+            border-radius: 10px;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            backdrop-filter: blur(5px);
+            font-weight: bold;
+        }
+        .passcode-input:focus {
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 0 10px rgba(255,77,109,0.3);
+            outline: none;
+            border-color: var(--primary-pink);
+        }
+
+        .btn-unlock {
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white;
+            font-weight: bold;
+            border-radius: 50px;
+            padding: 12px 30px;
+            border: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(201, 24, 74, 0.4);
+        }
+        .btn-unlock:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(201, 24, 74, 0.6);
+            color: white;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        #success-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1060;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- SCREEN 2: MAIN CONTENT --- */
+        #main-content {
+            display: none;
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+
+        /* Navbar Glassmorphism */
+        .custom-navbar {
+            background: rgba(255, 255, 255, 0.3) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+        }
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 700;
+            transition: color 0.3s;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+        .nav-link:hover {
+            color: var(--dark-red) !important;
+        }
+        .navbar-brand {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--dark-red) !important;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        /* Sections General */
+        .content-section {
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 950px;
+        }
+
+        /* Intro Area & Text Block */
+        .date-display {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed rgba(255, 77, 109, 0.4);
+            padding-bottom: 15px;
+        }
+
+        .editable-text-area {
+            background: rgba(255, 255, 255, 0.4);
+            border-left: 5px solid var(--primary-pink);
+            padding: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-left: 5px solid var(--primary-pink);
+        }
+
+        /* Intro Layout: Image Left, Text Right */
+        .intro-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        .intro-img-container {
+            flex: 1;
+            min-width: 250px;
+        }
+        .intro-img {
+            width: 100%;
+            border-radius: 15px;
+            border: 5px solid rgba(255,255,255,0.6);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: transform 0.4s;
+        }
+        .intro-img:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        .intro-text-container {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        /* Theme Song Section */
+        .song-container {
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Heart Banner Photo Gallery (Polaroid Style) */
+        .banner-gallery {
+            position: relative;
+            padding-top: 40px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        /* The decorative string */
+        .banner-gallery::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            width: 90%;
+            height: 3px;
+            border-top: 3px dashed rgba(255, 77, 109, 0.6);
+            z-index: 0;
+        }
+        
+        .polaroid {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 12px 12px 40px 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 220px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s;
+            border: 1px solid rgba(255,255,255,0.9);
+            border-radius: 5px;
+        }
+        /* The heart pin at the top of each picture */
+        .polaroid::before {
+            content: '❤️';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        .polaroid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        /* Varying rotations for 10 polaroids */
+        .polaroid:nth-child(even) { transform: rotate(4deg); }
+        .polaroid:nth-child(odd) { transform: rotate(-4deg); }
+        .polaroid:nth-child(3n) { transform: rotate(2deg); }
+        .polaroid:nth-child(4n) { transform: rotate(-2deg); }
+
+        .polaroid:hover {
+            transform: scale(1.15) rotate(0deg);
+            z-index: 10;
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .polaroid-caption {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            left: 0;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--dark-red);
+            font-weight: bold;
+        }
+
+        /* Full page floating background flowers & hearts */
+        .bg-elements-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .bg-element {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            animation: floatUpBg linear infinite;
+        }
+        @keyframes floatUpBg {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         HEART OPENING TRANSITION LAYER 
+         ========================================== -->
+    <div id="heart-transition" class="css-heart"></div>
+
+    <!-- ==========================================
+         SCREEN 1: THE PADLOCK (PASSWORD) SCREEN 
+         ========================================== -->
+    <div id="lock-screen">
+        <div class="padlock-container glass-panel" id="padlock-box">
+            <i id="lock-icon" class="fa-solid fa-heart-lock lock-icon"></i>
+            <h2 class="mb-4">Unlock The Heart</h2>
+            
+            <input type="password" id="passcode" class="form-control passcode-input" placeholder="Enter Date" autocomplete="off">
+            <div id="error-msg" class="text-danger mb-3" style="display: none; font-weight: bold; text-shadow: 0 0 5px white;">
+                <i class="fa-regular fa-face-frown"></i> Wrong date, Bhiee! Try again.
+            </div>
+            
+            <button class="btn btn-unlock w-100 mt-2" onclick="checkPasscode()">Unlock</button>
+        </div>
+
+        <!-- Success Overlay Animation -->
+        <div id="success-overlay">
+            <h1 style="font-size: 5rem; filter: drop-shadow(0 0 10px rgba(255,77,109,0.5));">💖</h1>
+            <h2 class="romantic-font mt-3" style="font-size: 3.5rem;">Correct!</h2>
+            <p class="lead fw-bold" style="color: var(--dark-red);">Yeheyy naka remember jd akong Baby...</p>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         SCREEN 2: MAIN CONTENT (HIDDEN UNTIL UNLOCKED)
+         ========================================== -->
+    <div id="main-content">
+        
+        <!-- Navigation Bar (Glassmorphism) -->
+        <nav class="navbar navbar-expand-lg custom-navbar fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#">Happy 1st Monthsary!</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="#intro">Our Date</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#bakit">Why or how ako nagkagusto nimo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#song">Theme Song</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#gallery">Pictures</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#message">Message</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Background Floating Hearts and Flowers -->
+        <div class="bg-elements-container" id="bg-elements"></div>
+
+        <div class="container">
+
+            <!-- Section 1: Intro & First Message -->
+            <section id="intro" class="content-section glass-panel mt-4">
+                <h1 class="date-display">August 14, 2026</h1>
+                
+                <div class="intro-row">
+                    <!-- Left Side: Primary Photo -->
+                    <div class="intro-img-container">
+                        <!-- Replace src with your main primary photo -->
+                        <img src="mainpic.jpg" alt="Primary Photo" class="intro-img">
+                    </div>
+                    
+                    <!-- Right Side: 1st Message -->
+                    <div class="intro-text-container">
+                        <div class="editable-text-area">
+                            <h3 class="mb-3">Happy 1st Monthsary, Baby!</h3>
+                            <p>
+                                "Usa pa lang ka bulan ang nilabay, pero murag dugay na kaayo tika kaila kay you make everything feel so easy and right.
+                                I'm so incredibly grateful nga niabot ka sa akong kinabuhi atong July 14.
+                                Bisan sa mubo nga panahon, you completely changed my world for the better. 
+                                You make every single day special para nako, ug unta kabalo ka kung unsa ko ka swerte nga naa ka.
+                                Thank you for all the love, the patience, and the smiles. I love you so much, Bhiee!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Bakit kita nagustuhan -->
+            <section id="bakit" class="content-section glass-panel">
+                <h2 class="text-center mb-4">Bakit kita nagustuhan? ❤️</h2>
+                <div class="editable-text-area mx-auto" style="max-width: 800px;">
+                    <p>
+                        Siguro kasi sa’yo ko naramdaman yung something na hindi ko ma-explain nang buo.
+                        Sa simpleng mga bagay na ginagawa mo, sa way nga makig-storya ka nako, sa imong pagka-caring, and even sa mga little imperfections nimo, mas lalo tika na-appreciate. 
+                        You made me feel that love doesn’t have to be perfect para mahimong genuine. And honestly, Baby, somehow, you became someone I never expected and someone I don't want to lose.
+                        I chose to like you because with you, I can be myself, and every moment with you feels worth keeping. ❤️
+
+                    </p>
+                    <p>
+                        Additional sab ni bhiee
+                    </p>
+                    <ul class="mt-3">
+                        <li>Gwapa ka bhiee, Cute.</li>
+                        <li>Ganahan ko sa imong smile maka inlove.</li>
+                        <li>genuine kaau ka bhiee</li>
+                        <li>At higit sa lahat, yung mabuti mong puso.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 3: Theme Song -->
+            <section id="song" class="content-section glass-panel">
+                <h2 class="text-center mb-2">Our Theme Song 🎵</h2>
+                <div class="song-container">
+                    <p class="fw-bold text-muted mb-4">Love Song nato, bhiee</p>
+                    
+                    <!-- YouTube Embed for the updated song link -->
+                    <div class="ratio ratio-16x9 shadow-lg" style="border-radius: 15px; overflow: hidden; max-width: 600px; margin: 0 auto; border: 3px solid rgba(255,255,255,0.6);">
+                        <iframe src="https://www.youtube.com/embed/IvnVeQ-so8Q?autoplay=0" title="Our Theme Song" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Picture Gallery (Heart Banner / 10 Polaroids) -->
+            <section id="gallery" class="content-section" style="background: transparent; box-shadow: none; border: none; backdrop-filter: none;">
+                <h2 class="text-center mb-5" style="font-size: 3.5rem;">Our Memories 📸</h2>
+                
+                <div class="banner-gallery">
+                    <!-- Replace the src links below with your 10 pictures (e.g. src="pic1.jpg") -->
+                    
+                    <div class="polaroid">
+                        <img src="pic1.jpg" alt="Mem 1">
+                        <div class="polaroid-caption">Smile!</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic2.jpg" alt="Mem 2">
+                        <div class="polaroid-caption">Date Night</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic3.jpg" alt="Mem 3">
+                        <div class="polaroid-caption">Heart Hands Gestures</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic4.jpg" alt="Mem 4">
+                        <div class="polaroid-caption">Pretty</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic5.jpg" alt="Mem 5">
+                        <div class="polaroid-caption">Cutie</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic6.jpg" alt="Mem 6">
+                        <div class="polaroid-caption">Sheesh</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic7.jpg" alt="Mem 7">
+                        <div class="polaroid-caption">My Baby</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic8.jpg" alt="Mem 8">
+                        <div class="polaroid-caption">Always</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic9.jpg" alt="Mem 9">
+                        <div class="polaroid-caption">Love You</div>
+                    </div>
+                    <div class="polaroid">
+                        <img src="pic10.jpg" alt="Mem 10">
+                        <div class="polaroid-caption">Forever</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Section 5: Long Message -->
+            <section id="message" class="content-section glass-panel mb-5">
+                <h2 class="text-center mb-4">My Message For You 💌</h2>
+                <div class="editable-text-area mx-auto" style="background: rgba(255, 255, 255, 0.6); max-width: 800px;">
+                    <p>Hi Bhiee,</p>
+                    <p>Happy 1st Monthsary, Bhiee</p>
+
+<p>Happy first monthsary sa atoa, Baby. Grabe, one month na diay ta. Maybe sa uban, one month ra ni and murag gamay ra kaayo nga time, pero para nako, this one month means so much. Kay within this short time, daghan na kaayo tag memories, conversations, laughs, tampuhan or ka OAhan nako, misunderstandings, and moments nga mas nakaila pa gyud ko nimo. And honestly, I'm really grateful nga ikaw ang person nga naa sa akong life karon.</p>
+
+<p>Bhiee, thank you kaayo for choosing to stay with me and for giving me a chance to love you. Thank you sa imong patience, sa imong understanding, sa imong time, and even sa mga little things nga basin para nimo simple ra, pero para nako dako kaayo na nga bagay. Thank you sa mga times nga you make me smile without even trying. Thank you sa mga random conversations nato, sa atong mga jokes, sa mga moments nga magstorya ta about anything and everything, and even sa mga times nga magtampo ta sa usag usa. All of those moments are becoming memories that I will always treasure.</p>
+
+<p>I know, Baby, dili man ta perfect. Sometimes magka-misunderstanding ta, sometimes naa tay moments nga ma hurt nato ang feelings sa usag usa, and sometimes dili nato masabtan dayon ang side sa each other. Pero I want you to know nga I don't want to give up just because things become difficult. I want us to learn from every misunderstanding, to communicate better, to understand each other more, and to become better together.</p>
+
+<p>If ever naa koy mga times nga nasakitan tika, nalain ka sa akong words or actions, or naa koy nabuhat nga wala nako tuyoa, I'm truly sorry, Baby.</p>
+
+<p>I know nga dili enough ang "sorry" sometimes, so I want to show you through my actions nga willing ko mag-improve. Dili ko perfect nga boyfriend, pero I'm willing to learn how to love you better. I'm willing to understand you more, listen to you more, and make an effort even in the little things.</p>
+
+<p>And Bhiee, I want you to know nga dili lang nako gusto nga naa ka during my happiest moments. I also want to be there when you're having a bad day, when you're tired, when you're stressed, when you feel like nobody understands you, or when you simply need someone to listen. I may not always know the right words to say, pero I hope you know nga I'll always try to be someone nga pwede nimo duolan. I want to be your safe place, your kakampi, and someone nga makapahinumdom nimo nga you're never alone.</p>
+
+<p>I don't want to make promises nga sobra ka perfect paminawon. Instead, I want to promise you something simple but real: I'll keep choosing you. Even on ordinary days. Even when we're not okay. Even when we disagree. Even when things aren't as easy as we expected. I'll continue trying, because for me, you're worth the effort, the patience, and the sacrifices.</p>
+
+<p>Bhiee, I also want you to know nga I'm not loving you because everything about our relationship is perfect. I'm loving you because despite our imperfections, I still see something worth fighting for. I see someone worth understanding. I see someone worth appreciating. And most importantly, I see someone I genuinely don't want to take for granted.</p>
+
+<p>One month pa lang ta, pero I'm already thankful for everything you've brought into my life. Nagka dugay atong relationship bhiee nagka lalom akong love nmu.</p>
+
+<p>Thankful ko sa imong presence, sa imong love, sa imong time.</p>
+
+<p>Someday, I hope makabalik ta ani nga message and smile while remembering nga "mao ni ang first monthsary nato." And hopefully, by that time, daghan na kaayo tag memories nga atong ma-look back together. From our first monthsary, to many more monthsaries, birthdays, achievements, random dates, late-night talks, celebrations, and all the little moments in between.</p>
+
+<p>So today, Baby, I just want to say THANK YOU. Thank you for being part of my life. Thank you for letting me love you. Thank you for accepting me despite my imperfections. And thank you for giving me reasons to smile even on ordinary days.</p>
+
+<p>I may not always be able to give you everything, but I promise nga I'll give you something genuine: my effort, my respect, my honesty, my patience, and a heart that will continue to choose you.</p>
+
+<p>Happy 1st Monthsary, my Baby, my Angelica.</p>
+
+<p>One month najd ta, and hopefully, many more months to go. I hope nga dili lang ni mahimong "first monthsary" nato, but the first of many beautiful chapters nga ato pang sulatan together.</p>
+
+<p>I thank God also bhiee sa tanan2 nga iyang gi provide for us.</p>
+
+<p>I love you so much, Baby.</p>
+
+<p>Grateful kaayo ko nga ikaw akong na-meet, ikaw akong na-love, and ikaw akong gipili.</p>
+
+<p>Happy 1st Monthsary, Bhiee. I love you, always my Baby Angelica mwaaaa.</p>
+                    <p class="text-end fw-bold mt-4" style="color: var(--dark-red); font-size: 1.3rem;">
+                        Nagmamahal,<br>
+                        Nathaniel ❤️
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+
+    <!-- Bootstrap & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ==========================================
+        // 1. PASSCODE LOGIC WITH NEW HEART TRANSITION
+        // ==========================================
+        function checkPasscode() {
+            const inputField = document.getElementById('passcode');
+            const padlockBox = document.getElementById('padlock-box');
+            const errorMsg = document.getElementById('error-msg');
+            const lockIcon = document.getElementById('lock-icon');
+            const successOverlay = document.getElementById('success-overlay');
+            const lockScreen = document.getElementById('lock-screen');
+            const mainContent = document.getElementById('main-content');
+            const transitionHeart = document.getElementById('heart-transition');
+
+            let rawInput = inputField.value;
+            let cleanInput = rawInput.replace(/[- /]/g, ''); 
+
+            // Checking the date: 071426
+            if (cleanInput === "071426") {
+                // SUCCESS
+                errorMsg.style.display = 'none';
+                lockIcon.classList.remove('fa-heart-lock', 'text-danger');
+                lockIcon.classList.add('fa-lock-open');
+                lockIcon.style.color = '#38b000'; // Green for success
+                
+                successOverlay.style.display = 'flex';
+                
+                // 1. Bursting emojis
+                for(let i=0; i<40; i++) {
+                    createBurstHeart();
+                }
+
+                // 2. Start the Heart Opening Transition
+                setTimeout(() => {
+                    transitionHeart.style.display = 'block';
+                    
+                    // Trigger reflow to ensure the transition plays
+                    void transitionHeart.offsetWidth;
+                    
+                    // Make the heart scale massively to cover the whole screen in pink
+                    transitionHeart.classList.add('expand');
+                    
+                    // 3. Swap the screens when the heart covers the view
+                    setTimeout(() => {
+                        lockScreen.style.display = 'none';
+                        mainContent.style.display = 'block';
+                        window.scrollTo(0,0);
+                        
+                        // 4. Fade out the giant heart to elegantly reveal the main page
+                        transitionHeart.classList.add('fade-out');
+                        
+                        // Clean up
+                        setTimeout(() => {
+                            transitionHeart.style.display = 'none';
+                        }, 1000); 
+
+                    }, 1200); // 1.2 seconds for the heart to fully expand
+
+                }, 1800); // Wait 1.8 seconds after unlock to enjoy the "Correct" overlay
+
+            } else {
+                // FAIL
+                lockIcon.style.color = '#d90429';
+                errorMsg.style.display = 'block';
+                
+                padlockBox.classList.remove('shake');
+                void padlockBox.offsetWidth;
+                padlockBox.classList.add('shake');
+                
+                inputField.value = ''; 
+            }
+        }
+
+        document.getElementById("passcode").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkPasscode();
+            }
+        });
+
+        function createBurstHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '🌸', '🌺'][Math.floor(Math.random() * 4)];
+            heart.style.position = 'absolute';
+            heart.style.fontSize = (Math.random() * 2.5 + 1) + 'rem';
+            heart.style.left = '50%';
+            heart.style.top = '50%';
+            heart.style.zIndex = '1070';
+            
+            const x = (Math.random() - 0.5) * 600 + 'px';
+            const y = (Math.random() - 0.5) * 600 + 'px';
+            
+            heart.style.transform = `translate(-50%, -50%)`;
+            heart.style.transition = 'all 1.5s cubic-bezier(0.25, 1, 0.5, 1)';
+            heart.style.opacity = '1';
+            
+            document.getElementById('success-overlay').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.transform = `translate(calc(-50% + ${x}), calc(-50% + ${y})) scale(0)`;
+                heart.style.opacity = '0';
+            }, 50);
+        }
+
+        // ==========================================
+        // 2. CURSOR HEARTS & CLICK TEXT EFFECTS
+        // ==========================================
+        let lastMove = 0; 
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastMove > 60) {
+                const heart = document.createElement('div');
+                heart.className = 'cursor-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = e.pageX + 'px';
+                heart.style.top = e.pageY + 'px';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+                
+                lastMove = now;
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if(e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+
+            const textNode = document.createElement('div');
+            textNode.className = 'click-text';
+            textNode.innerText = Math.random() > 0.5 ? 'Baby' : 'Bhiee';
+            
+            textNode.style.left = (e.pageX - 20) + 'px';
+            textNode.style.top = (e.pageY - 20) + 'px';
+            
+            document.body.appendChild(textNode);
+            
+            setTimeout(() => {
+                textNode.remove();
+            }, 1500);
+        });
+
+        // ==========================================
+        // 3. BACKGROUND HEARTS & FLOWERS
+        // ==========================================
+        function initBgElements() {
+            const container = document.getElementById('bg-elements');
+            const elements = [
+                '<i class="fa-solid fa-heart"></i>', 
+                '🌸', '🌺', '🌷', '🌼', '✨'
+            ];
+            for(let i=0; i<35; i++) {
+                let el = document.createElement('div');
+                el.className = 'bg-element';
+                el.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 12 + 8) + 's';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+                el.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                container.appendChild(el);
+            }
+        }
+        window.onload = initBgElements;
+
+    </script>
+</body>
+</html>
